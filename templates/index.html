@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Equation Extractor (JPG → MathML)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .container { max-width: 800px; margin: auto; }
+    textarea { width: 100%; height: 200px; margin-top: 10px; }
+    .btn { padding: 10px 20px; background: green; color: white; border: none; cursor: pointer; }
+    .btn:hover { background: darkgreen; }
+    .error { color: red; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Equation Extractor (JPG → MathML)</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".jpg,.jpeg,.png" required>
+      <button type="submit" class="btn">Generate</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="error">
+          {% for msg in messages %}
+            <p>{{ msg }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if latex %}
+      <h3>LaTeX:</h3>
+      <textarea readonly>{{ latex }}</textarea>
+
+      <h3>MathML:</h3>
+      <textarea readonly>{{ mathml }}</textarea>
+    {% endif %}
+  </div>
+</body>
+</html>
